@@ -90,6 +90,22 @@
         "type": "github"
       }
     },
+    "mellow-themes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795598163,
+        "narHash": "sha256-g9B8M5dTktF9RNL6yObhg2xa/9ybO4SVjWlYgC0rokM=",
+        "ref": "refs/heads/main",
+        "rev": "682af8f56b24fffbe0b4969d7514e8035382cba4",
+        "revCount": 37,
+        "type": "git",
+        "url": "https://github.com/sanweiya/fcitx5-mellow-themes"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/sanweiya/fcitx5-mellow-themes"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797089183,
@@ -104,6 +120,26 @@
         "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "qtengine": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796654683,
+        "narHash": "sha256-xEZ/AGN0ztHy5WvniwXbdJoQTh14Sdy3cE4H6zPuMQ4=",
+        "ref": "refs/heads/master",
+        "rev": "6b54ba521e96867fdf6af291d7cf5aaa2082c251",
+        "revCount": 49,
+        "type": "git",
+        "url": "https://github.com/kossLAN/qtengine"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/kossLAN/qtengine"
       }
     },
     "quickshell": {
@@ -131,7 +167,9 @@
       "inputs": {
         "caelestia-shell": "caelestia-shell",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "mellow-themes": "mellow-themes",
+        "nixpkgs": "nixpkgs",
+        "qtengine": "qtengine"
       }
     }
   },

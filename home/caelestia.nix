@@ -41,5 +41,11 @@
     brightnessctl
     playerctl
     libnotify
+    qtengine
+    papirus-icon-theme
   ];
+
+  home.sessionVariables = {
+    QT_QPA_PLATFORMTHEME = "qtengine";
+  };
 }

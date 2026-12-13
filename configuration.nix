@@ -107,6 +107,22 @@
     ];
   };
 
+  programs.qtengine = {
+    enable = true;
+
+    config = {
+      theme = {
+        iconTheme = "Papirus-Dark";
+      };
+
+      misc = {
+        menusHaveIcons = true;
+      };
+    };
+  };
+
+  environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qtengine";
+
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.

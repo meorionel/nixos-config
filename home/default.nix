@@ -8,6 +8,7 @@
     ./hyprland.nix
     ./foot.nix
     ./caelestia.nix
+    ./fcitx5.nix
   ];
 
   home = {

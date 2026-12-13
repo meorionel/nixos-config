@@ -13,14 +13,24 @@
       url = "git+https://github.com/cykler01/cykler-caelestia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    qtengine = {
+      url = "git+https://github.com/kossLAN/qtengine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mellow-themes = {
+      url = "git+https://github.com/sanweiya/fcitx5-mellow-themes";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, qtengine, ... }: {
     nixosConfigurations.seirA = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       modules = [
         ./configuration.nix
+
+        qtengine.nixosModules.default
 
         home-manager.nixosModules.home-manager
 
