@@ -26,7 +26,7 @@
 
     shellAliases = {
       os-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#seirA";
-      os-check = "sudo nixos-rebuild dry-build --flake /etc/nixos#seitA";
+      os-check = "sudo nixos-rebuild dry-build --flake /etc/nixos#seirA";
     };
   };
 }
