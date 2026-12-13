@@ -7,6 +7,7 @@
     ./zsh.nix
     ./hyprland.nix
     ./foot.nix
+    ./caelestia.nix
   ];
 
   home = {

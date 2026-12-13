@@ -8,9 +8,14 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, ... }: {
     nixosConfigurations.seirA = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -23,6 +28,8 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+
+            extraSpecialArgs = { inherit inputs; };
 
             users.meorion = import ./home/default.nix;
           };

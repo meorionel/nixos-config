@@ -6,9 +6,9 @@
 
     settings = {
       main = {
-      	font = "monospace:size=8";
+      	font = "monospace:size=12";
 	      dpi-aware = "no";
-	      pad = "12x12";
+	      pad = "8x6";
 	      term = "xterm-256color";
         initial-color-theme = "dark";
       };

@@ -15,19 +15,19 @@
         output = "",
         mode = "preferred",
         position = "auto",
-        scale = 1.5,
+        scale = 1,
       })
 
       hl.config({
         general = {
-          gaps_in = 8,
+          gaps_in = 4,
           gaps_out = 8,
           border_size = 1,
           layout = "dwindle",
         },
       
         decoration = {
-          rounding = 6,
+          rounding = 16,
           rounding_power = 2.0,
         },
       })
