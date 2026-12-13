@@ -10,7 +10,7 @@
     };
 
     caelestia-shell = {
-      url = "github:caelestia-dots/shell";
+      url = "git+https://github.com/cykler01/cykler-caelestia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
