@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./modules/desktop.nix
+      ./modules/fonts/fonts.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -94,6 +95,17 @@
   # 启用 zsh
   programs.zsh.enable = true;
   users.users.meorion.shell = pkgs.zsh;
+
+  # 字体
+  fonts.packages = with pkgs; [
+    maple-mono.NF-CN
+  ];
+  fonts.fontconfig.enable = true;
+  fonts.fontconfig.defaultFonts = {
+    monospace = [
+      "Maple Mono NF CN"
+    ];
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
