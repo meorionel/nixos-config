@@ -41,25 +41,20 @@
       -- 主修饰键
       local mod = "SUPER"
 
-      -- 打开终端
+      -- 基础操作
       hl.bind(mod .. " + Return", hl.dsp.exec_cmd("foot"))
-      -- 关闭窗口
       hl.bind(mod .. " + Q", hl.dsp.window.close())
-      -- 退出 Hyprland
       hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
-
-      -- 全屏
-      hl.bind(mod .. " + F",
-        hl.dsp.window.fullscreen({
-          mode = "fullscreen",
-          action = "toggle"
-        })
-      )
 
       -- 应用启动器
       hl.bind(mod .. " + D",
         hl.dsp.global("caelestia:launcher")
       )
+
+      -- 浮动窗口
+      hl.bind(mod .. " + V", hl.dsp.window.float({
+        action = "toggle"
+      }))
 
       -- 工作区切换与窗口移动
       for i = 1, 10 do
@@ -95,40 +90,7 @@
         hl.bind(mod .. " + SHIFT + " .. direction,
           hl.dsp.window.move({ direction = direction })
         )
-      endRaiseVolume",
-        hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-        { locked = true, repeating = true }
-      )
-
-      -- 减小音量
-      hl.bind("XF86AudioLowerVolume",
-        hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-        { locked = true, repeating = true }
-      )
-
-      -- 扬声器静音
-      hl.bind("XF86AudioMute",
-        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-        { locked = true }
-      )
-
-      -- 麦克风静音
-      hl.bind("XF86AudioMicMute",
-        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-        { locked = true }
-      )
-
-      -- 增加亮度
-      hl.bind("XF86MonBrightnessUp",
-        hl.dsp.exec_cmd("brightnessctl set 5%+"),
-        { locked = true, repeating = true }
-      )
-
-      -- 降低亮度
-      hl.bind("XF86MonBrightnessDown",
-        hl.dsp.exec_cmd("brightnessctl set 5%-"),
-        { locked = true, repeating = true }
-      )
+      end
 
       -- 滚轮切换工作区
       hl.bind(mod .. " + mouse_down",
@@ -149,6 +111,14 @@
       hl.bind(mod .. " + mouse:273",
         hl.dsp.window.resize(),
         { mouse = true }
+      )
+
+      -- 全屏
+      hl.bind(mod .. " + F",
+        hl.dsp.window.fullscreen({
+          mode = "fullscreen",
+          action = "toggle"
+        })
       )
 
       -- 增大音量
