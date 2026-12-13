@@ -20,4 +20,10 @@
   };
 
   programs.home-manager.enable = true;
+
+  home.file.".nanorc".text = ''
+    set tabsize 2
+    set tabstospaces
+    set autoindent
+  '';
 }
