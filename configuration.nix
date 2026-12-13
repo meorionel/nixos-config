@@ -88,6 +88,10 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
+  # 启用 zsh
+  programs.zsh.enable = true;
+  users.users.meorion.shell = pkgs.zsh;
+
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
