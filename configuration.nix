@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules/desktop.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -23,6 +24,8 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  # 镜像源
+  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
 
   # Set your time zone.
   time.timeZone = "Asia/Shanghai";
