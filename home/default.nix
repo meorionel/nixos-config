@@ -5,6 +5,7 @@
     ./git.nix
     ./zsh.nix
     ./hyprland.nix
+    ./foot.nix
   ];
 
   home = {
