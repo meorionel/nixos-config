@@ -18,6 +18,20 @@
         scale = 1.5,
       })
 
+      hl.config({
+        general = {
+          gaps_in = 8,
+          gaps_out = 8,
+          border_size = 1,
+          layout = "dwindle",
+        },
+      
+        decoration = {
+          rounding = 6,
+          rounding_power = 2.0,
+        },
+      })
+
       -- 主修饰键
       local mod = "SUPER"
 
