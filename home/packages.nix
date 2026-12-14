@@ -8,6 +8,7 @@
 
     #gui
     vscodium
-    firefox
+    google-chrome
+    clash-verge-rev
   ];
 }
