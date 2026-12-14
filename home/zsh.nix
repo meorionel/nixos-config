@@ -45,4 +45,8 @@
       builtins.readFile ./oh-my-posh.json
     );
   };
+
+  home.sessionPath = [
+    "$HOME/.bun/bin"
+  ];
 }
