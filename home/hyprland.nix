@@ -39,6 +39,11 @@
         hl.exec_cmd("caelestia-hyprland-colors")
       end)
 
+      -- 配置重载后恢复 Caelestia 配色
+      hl.on("config.reloaded", function()
+        hl.exec_cmd("caelestia-hyprland-colors --once")
+      end)
+
       -- 主修饰键
       local mod = "SUPER"
 

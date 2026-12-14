@@ -30,8 +30,13 @@ let
         })"
       }
 
-      # 启动时应用当前主题
+      # 应用当前主题
       apply_colors
+
+      # 重载时只应用一次，避免重复启动监听进程
+      if [ "''${1:-}" = "--once" ]; then
+        exit 0
+      fi
 
       # 持续监听 Scheme 文件变化
       while IFS= read -r filename; do
