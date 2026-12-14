@@ -10,5 +10,12 @@
     vscodium
     google-chrome
     clash-verge-rev
+
+    # dev
+    bun
+    nodejs
+    pnpm
+    go
+    gcc
   ];
 }
