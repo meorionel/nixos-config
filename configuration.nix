@@ -1,40 +1,79 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+# 在此文件中定义系统配置和需要安装的软件包。
+# 可通过 man configuration.nix、nixos-help 或 https://search.nixos.org/options 查阅帮助。
 
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./modules/desktop.nix
-      ./modules/clash-verge.nix
-      ./modules/fonts/fonts.nix
-    ];
+  # ====================================================================
+  # 硬件配置与模块导入
+  # ====================================================================
 
-  # Use the systemd-boot EFI boot loader.
+  imports = [
+    ./hardware-configuration.nix
+    ./modules/desktop.nix
+    ./modules/clash-verge.nix
+    ./modules/fonts/fonts.nix
+  ];
+
+  # ====================================================================
+  # 系统引导
+  # ====================================================================
+
+  # 使用 systemd-boot 引导系统，并允许写入 EFI 变量。
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "seirA"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  # ====================================================================
+  # 网络与代理
+  # ====================================================================
 
-  # Configure network proxy if necessary
+  networking.hostName = "seirA";
+  networking.networkmanager.enable = true;
+  # 如需使用 wpa_supplicant 管理无线网络，可启用以下选项。
+  # networking.wireless.enable = true;
+
+  # 系统代理和无需代理的地址
   networking.proxy.default = "http://127.0.0.1:7897";
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-  # Enable networking
-  networking.networkmanager.enable = true;
-  # 镜像源
+  # ====================================================================
+  # 远程访问与防火墙
+  # ====================================================================
+
+  # 启用 OpenSSH 服务，并在防火墙中放行 SSH 端口。
+  services.openssh.enable = true;
+  networking.firewall.allowedTCPPorts = [ 22 ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # 也可以完全关闭防火墙。
+  # networking.firewall.enable = false;
+
+  # ====================================================================
+  # Nix 与软件包管理
+  # ====================================================================
+
+  # Nix 镜像源和实验性功能
   nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
-  # Set your time zone.
+  # 允许安装非自由软件包。
+  nixpkgs.config.allowUnfree = true;
+
+  # 系统级软件包
+  # 可在 https://search.nixos.org/ 搜索软件包和配置选项。
+  # environment.systemPackages = with pkgs; [
+  #   git
+  # ];
+
+  # ====================================================================
+  # 时区、语言与键盘布局
+  # ====================================================================
+
+  # 时区、默认语言和地区格式
   time.timeZone = "Asia/Shanghai";
-
-  # Select internationalisation properties.
   i18n.defaultLocale = "zh_CN.UTF-8";
-
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "zh_CN.UTF-8";
     LC_IDENTIFICATION = "zh_CN.UTF-8";
@@ -47,57 +86,37 @@
     LC_TIME = "zh_CN.UTF-8";
   };
 
-  # Configure keymap in X11
+  # X11 键盘布局
   services.xserver.xkb = {
     layout = "cn";
     variant = "";
   };
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # ====================================================================
+  # 用户与程序
+  # ====================================================================
+
+  # 启用 Zsh 并将其设为用户的登录 Shell。创建账户后请用 passwd 设置密码。
+  programs.zsh.enable = true;
   users.users."meorion" = {
     isNormalUser = true;
     description = "Meorion";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    shell = pkgs.zsh;
+    packages = with pkgs; [ ];
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment.systemPackages = with pkgs; [
-  #   git
-  # ];
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
+  # 部分程序需要 SUID 包装器、额外配置或在用户会话中启动。
   # programs.mtr.enable = true;
   # programs.gnupg.agent = {
   #   enable = true;
   #   enableSSHSupport = true;
   # };
 
-  # List services that you want to enable:
+  # ====================================================================
+  # 字体与 Qt 主题
+  # ====================================================================
 
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # 启用 zsh
-  programs.zsh.enable = true;
-  users.users.meorion.shell = pkgs.zsh;
-
-  # 字体
   fonts.packages = with pkgs; [
     maple-mono.NF-CN
   ];
@@ -108,6 +127,7 @@
     ];
   };
 
+  # Qt 图标主题和菜单图标
   programs.qtengine = {
     enable = true;
 
@@ -124,28 +144,22 @@
 
   environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qtengine";
 
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
+  # ====================================================================
+  # 配置备份与系统兼容性
+  # ====================================================================
+
+  # 保存配置文件副本，并在 /run/current-system/configuration.nix 创建指向它的链接，
+  # 方便在误删配置文件后恢复。
   # system.copySystemConfiguration = true;
 
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
+  # 此值记录本机首次安装的 NixOS 版本，用于兼容旧版系统创建的应用数据（如数据库）。
+  # 即使升级了系统，绝大多数用户也应保留初始值。
   #
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
+  # 此值不会影响系统和软件包使用的 Nixpkgs 版本，修改它也不会升级系统。
+  # 升级方法见 https://nixos.org/manual/nixos/stable/#sec-upgrading
+  # 此值低于当前发行版并不意味着系统已过时、已停止支持或存在安全漏洞。
   #
-  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
-  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
-  # to actually do that.
-  #
-  # This value being lower than the current NixOS release does NOT mean your system is
-  # out of date, out of support, or vulnerable.
-  #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-  # and migrated your data accordingly.
-  #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; # Did you read the comment?
-
+  # 只有在逐项检查修改此值带来的配置变化并完成相应的数据迁移后，才可更改此值。
+  # 详情请查阅 man configuration.nix 或 https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
+  system.stateVersion = "26.11";
 }
