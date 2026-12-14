@@ -9,6 +9,7 @@
     ./foot.nix
     ./caelestia.nix
     ./fcitx5.nix
+    ./caelestia-colors.nix
   ];
 
   home = {

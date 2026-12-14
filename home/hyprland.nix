@@ -22,12 +22,12 @@
         general = {
           gaps_in = 4,
           gaps_out = 8,
-          border_size = 1,
+          border_size = 2,
           layout = "dwindle",
         },
-      
+
         decoration = {
-          rounding = 16,
+          rounding = 25,
           rounding_power = 2.0,
         },
       })
@@ -36,6 +36,7 @@
         hl.exec_cmd("caelestia shell -d")
         hl.exec_cmd("wl-paste --type text --watch cliphist store")
         hl.exec_cmd("wl-paste --type image --watch cliphist store")
+        hl.exec_cmd("caelestia-hyprland-colors")
       end)
 
       -- 主修饰键

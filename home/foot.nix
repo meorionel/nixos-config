@@ -6,16 +6,16 @@
 
     settings = {
       main = {
-      	font = "monospace:size=12";
-	      dpi-aware = "no";
-	      pad = "8x6";
-	      term = "xterm-256color";
+        font = "monospace:size=14";
+        dpi-aware = "no";
+        pad = "8x10";
+        term = "xterm-256color";
         initial-color-theme = "dark";
       };
 
       cursor = {
         style = "beam";
-	      blink = "yes";
+        blink = "yes";
       };
 
       scrollback = {
@@ -28,8 +28,6 @@
 
       colors-dark = {
         alpha = 0.75;
-        background = "1e1e2e";
-        foreground = "cdd6f4";
       };
     };
   };

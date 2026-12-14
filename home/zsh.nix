@@ -28,5 +28,12 @@
       os-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#seirA";
       os-check = "sudo nixos-rebuild dry-build --flake /etc/nixos#seirA";
     };
+
+    initContent = ''
+      if [[ -r "$HOME/.local/state/caelestia/sequences.txt" ]]; then
+        /run/current-system/sw/bin/cat \
+          "$HOME/.local/state/caelestia/sequences.txt"
+      fi
+    '';
   };
 }
