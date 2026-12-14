@@ -1,5 +1,5 @@
 
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, config, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -132,4 +132,8 @@ in
   home.sessionVariables = {
     QT_QPA_PLATFORMTHEME = "qtengine";
   };
+
+  xdg.configFile."caelestia/shell.json".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-config/home/meorion/caelestia/shell.json";
 }
