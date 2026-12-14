@@ -47,6 +47,14 @@
       hl.bind(mod .. " + Q", hl.dsp.window.close())
       hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 
+      -- 截图
+      hl.bind(mod .. " + SHIFT + F",
+        hl.dsp.global("caelestia:screenshotFreeze")
+      )
+      hl.bind(mod .. " + SHIFT + ALT + F",
+        hl.dsp.global("caelestia:screenshot")
+      )
+
       -- 应用启动器
       hl.bind(mod .. " + D",
         hl.dsp.global("caelestia:launcher")
