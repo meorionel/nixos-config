@@ -8,7 +8,7 @@
       main = {
         font = "monospace:size=14";
         dpi-aware = "no";
-        pad = "8x10";
+        pad = "10x10";
         term = "xterm-256color";
         initial-color-theme = "dark";
       };

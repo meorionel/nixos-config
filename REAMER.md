@@ -21,6 +21,7 @@
 │   ├── meorion
 │   │   └── caelestia
 │   │       └── shell.json
+│   ├── oh-my-posh.json
 │   ├── packages.nix
 │   └── zsh.nix
 ├── modules
@@ -34,5 +35,6 @@
 │           ├── LXGW975YuanSC-400W.ttf
 │           ├── LXGW975YuanSC-500W.ttf
 │           └── LXGW975YuanSC-700W.ttf
-└── REAMER.md
+├── REAMER.md
+└── wallpaper1.png
 ```
