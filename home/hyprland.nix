@@ -39,6 +39,10 @@
         hl.exec_cmd("caelestia-hyprland-colors")
       end)
 
+      -- 鼠标指针主题
+      hl.env("XCURSOR_THEME", "MeguminCursor")
+      hl.env("XCURSOR_SIZE", "32")
+
       -- 配置重载后恢复 Caelestia 配色
       hl.on("config.reloaded", function()
         hl.exec_cmd("caelestia-hyprland-colors --once")
