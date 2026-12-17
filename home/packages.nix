@@ -10,6 +10,8 @@
     vscodium
     google-chrome
     clash-verge-rev
+    android-studio
+    bruno
 
     # dev
     bun
@@ -17,5 +19,6 @@
     pnpm
     go
     gcc
+    android-tools
   ];
 }
