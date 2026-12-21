@@ -12,6 +12,7 @@
     clash-verge-rev
     android-studio
     bruno
+    dbeaver-bin
 
     # dev
     bun

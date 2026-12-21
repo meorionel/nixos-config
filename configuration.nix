@@ -13,6 +13,7 @@
     ./modules/desktop.nix
     ./modules/clash-verge.nix
     ./modules/fonts/fonts.nix
+    ./modules/postgresql.nix
   ];
 
   # ====================================================================
