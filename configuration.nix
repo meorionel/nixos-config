@@ -43,8 +43,8 @@
 
   # 启用 OpenSSH 服务，并在防火墙中放行 SSH 端口。
   services.openssh.enable = true;
-  networking.firewall.allowedTCPPorts = [ 22 ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 22 5173 3000 38457 ];
+  networking.firewall.allowedUDPPorts = [ 5353 ];
   # 也可以完全关闭防火墙。
   # networking.firewall.enable = false;
 
