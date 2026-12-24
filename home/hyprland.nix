@@ -55,6 +55,7 @@
       hl.bind(mod .. " + Return", hl.dsp.exec_cmd("foot"))
       hl.bind(mod .. " + Q", hl.dsp.window.close())
       hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
+      hl.bind(mod .. " + E", hl.dsp.exec_cmd("hyprfm"))
 
       -- 截图
       hl.bind(mod .. " + SHIFT + F",

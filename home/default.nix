@@ -10,6 +10,7 @@
     ./caelestia.nix
     ./fcitx5.nix
     ./caelestia-colors.nix
+    ./hyprfm.nix
     ../modules/cursors/default.nix
   ];
 

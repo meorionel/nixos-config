@@ -21,9 +21,14 @@
       url = "git+https://github.com/sanweiya/fcitx5-mellow-themes";
       flake = false;
     };
+
+    hyprfm = {
+      url = "git+https://github.com/soyeb-jim285/hyprfm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, qtengine, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, qtengine, hyprfm, ... }: {
     nixosConfigurations.seirA = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
