@@ -11,6 +11,7 @@
     ./fcitx5.nix
     ./caelestia-colors.nix
     ./hyprfm.nix
+    ./file-box.nix
     ../modules/cursors/default.nix
   ];
 

@@ -26,9 +26,11 @@
       url = "git+https://github.com/soyeb-jim285/hyprfm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    file-box.url = "git+https://github.com/meorionel/file-box";
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, qtengine, hyprfm, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, qtengine, hyprfm, file-box, ... }: {
     nixosConfigurations.seirA = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 

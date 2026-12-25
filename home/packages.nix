@@ -13,6 +13,7 @@
     android-studio
     bruno
     dbeaver-bin
+    nsis
 
     # dev
     bun
