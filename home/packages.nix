@@ -5,6 +5,7 @@
     # cli
     zip
     unzip
+    appimage-run
 
     #gui
     vscodium
