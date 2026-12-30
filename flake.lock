@@ -78,11 +78,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798185072,
-        "narHash": "sha256-Ci3hacRTgf1bYxOhgDDlJlct8nDLHBKI307HJx6PI5Y=",
+        "lastModified": 1798621760,
+        "narHash": "sha256-cYilQD8kaWgZFwBFA+u4HPTgtxf8IVgMAgnmHqqfdrg=",
         "ref": "refs/heads/main",
-        "rev": "e33c1cdd30f8d236858232bf5fc77fd82d30e4f4",
-        "revCount": 14,
+        "rev": "aaa4217adb12a170d451bc232472d05a7a19d341",
+        "revCount": 25,
         "type": "git",
         "url": "https://github.com/meorionel/file-box"
       },
