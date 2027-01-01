@@ -14,7 +14,7 @@
     android-studio
     bruno
     dbeaver-bin
-    nsis
+    prismlauncher
 
     # dev
     bun
@@ -23,5 +23,7 @@
     go
     gcc
     android-tools
+    nsis
+    jdk17
   ];
 }
