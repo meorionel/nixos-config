@@ -27,6 +27,7 @@
     shellAliases = {
       os-rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#seirA";
       os-check = "sudo nixos-rebuild dry-build --flake /etc/nixos#seirA";
+      sakurafrp = "NATFRP_SERVICE_WD=$HOME/.config/natfrp-service $HOME/.local/opt/natfrp/natfrp-service --daemon";
     };
 
     initContent = ''
